@@ -1,9 +1,8 @@
-import { Cat, MapPin } from 'lucide-react';
-import instagramIcon from '../../assets/icons/instagram.svg';
-import { SHELTER_CONFIG } from '../../data/shelterData';
+import { Cat, MapPin } from "lucide-react";
+import instagramIcon from "../../assets/icons/instagram.svg";
+import { SHELTER_CONFIG } from "../../data/shelterData";
 
 export default function Footer() {
-
   return (
     <footer className="bg-albita-navy text-albita-white py-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
@@ -19,15 +18,6 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap gap-3">
-          <a
-            href={SHELTER_CONFIG.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-albita-white/10 hover:bg-albita-white/20 text-sm font-medium text-albita-white transition-colors"
-          >
-            <img src={instagramIcon} alt="" className="w-4 h-4" />
-            {SHELTER_CONFIG.instagram}
-          </a>
           <a
             href={SHELTER_CONFIG.instagramDmUrl}
             target="_blank"

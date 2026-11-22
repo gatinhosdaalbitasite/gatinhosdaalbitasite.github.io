@@ -1,27 +1,27 @@
-import { useEffect } from 'react';
-import { X, ClipboardList } from 'lucide-react';
-import { SHELTER_CONFIG } from '../../data/shelterData';
+import { useEffect } from "react";
+import { X, ClipboardList } from "lucide-react";
+import { SHELTER_CONFIG } from "../../data/shelterData";
 
 const PARAGRAPHS = [
-  'Apadrinhar é uma forma de mudar a vida de um gatinho sem precisar levá-lo para casa. Com uma contribuição a partir de R$20 por mês, você ajuda nos cuidados diários do seu afilhado, garantindo alimentação, remédios, atendimento veterinário e muito amor. Como madrinha ou padrinho, você poderá visitar o gatinho no abrigo, mediante agendamento, além de receber fotos e notícias mensais sobre ele e ficar por dentro de tudo o que acontece no Gatinhos da Albita.',
-  'A maioria dos gatinhos disponíveis para apadrinhamento são considerados especiais: idosos, deficientes, gatinhos FeLV+ ou mais tímidos e ariscos, que dificilmente são escolhidos em processos de adoção e acabam sendo deixados de lado. Ao se tornar padrinho ou madrinha, você oferece a esses gatinhos uma nova chance de viver com dignidade, mesmo que eles ainda não encontrem um lar definitivo.',
-  'Todo o valor arrecadado com o apadrinhamento é destinado exclusivamente ao cuidado com os gatinhos, cobrindo vacinas, medicamentos, castrações, consultas veterinárias, ração, areia e tudo o que eles precisam para viverem com conforto e segurança dentro do abrigo. E, se por acaso o seu afilhado for adotado (o que, apesar de difícil, pode acontecer), você será avisado e poderá escolher outro gatinho para continuar ajudando.',
-  'Quer conhecer nossos gatinhos?',
-  'É importante lembrar que um mesmo gatinho pode ter mais de um padrinho ou madrinha, e que a escolha do afilhado é simbólica: todos os gatos são beneficiados pelo valor arrecadado, garantindo que nenhum deles fique sem os cuidados necessários.',
-  'Com o seu apoio, podemos transformar a realidade desses gatinhos que dependem de nós para viver. Que tal fazer parte dessa história de amor e esperança? Seja um padrinho ou madrinha e ajude a mudar vidas!',
+  "Apadrinhar é uma forma de mudar a vida de um gatinho sem precisar levá-lo para casa. Com uma contribuição a partir de R$ 25 por mês, você ajuda nos cuidados diários do seu afilhado, garantindo alimentação, remédios, atendimento veterinário e muito amor.",
+  "Como madrinha ou padrinho, você poderá visitar o gatinho no abrigo, mediante agendamento, além de receber fotos e notícias mensais sobre ele e ficar por dentro de tudo o que acontece na Gatinhos da Albita. Se por acaso o seu afilhado for adotado (o que, apesar de difícil, pode acontecer), você será avisado e poderá escolher outro gatinho para continuar ajudando.",
+  "A maioria dos gatinhos disponíveis para apadrinhamento são considerados especiais: idosos, deficientes, gatinhos FeLV+ ou mais tímidos e ariscos, que dificilmente são escolhidos em processos de adoção e acabam sendo deixados de lado. Ao se tornar padrinho ou madrinha, você oferece a esses gatinhos uma nova chance de viver com dignidade, mesmo que eles ainda não encontrem um lar definitivo.",
+  "Todo o valor arrecadado com o apadrinhamento é destinado exclusivamente ao cuidado com os gatinhos. É importante lembrar que um mesmo gatinho pode ter mais de um padrinho ou madrinha, e que a escolha do afilhado é simbólica: todos os gatos são beneficiados pelo valor arrecadado, garantindo que nenhum deles fique sem os cuidados necessários.",
+  "Com o seu apoio, podemos transformar a realidade desses gatinhos que dependem de nós para viver. Que tal fazer parte dessa história de amor e esperança? ",
+  "Seja um padrinho ou madrinha e ajude a mudar vidas!",
 ];
 
 export default function SponsorshipModal({ onClose }) {
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === "Escape") onClose();
     };
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [onClose]);
 
@@ -42,7 +42,10 @@ export default function SponsorshipModal({ onClose }) {
             <p className="text-xs font-semibold uppercase tracking-wider text-albita-coral">
               A partir de R$ 20 por mês
             </p>
-            <h3 id="sponsorship-title" className="text-xl font-bold text-albita-navy mt-1">
+            <h3
+              id="sponsorship-title"
+              className="text-xl font-bold text-albita-navy mt-1"
+            >
               O que é apadrinhamento?
             </h3>
           </div>

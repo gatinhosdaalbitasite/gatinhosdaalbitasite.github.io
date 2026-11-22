@@ -22,9 +22,9 @@ export default function HeroSection() {
             </h1>
 
             <p className="mt-2 text-base sm:text-lg text-albita-navy/75 leading-relaxed">
-              Resgatamos, tratamos e preparamos gatinhos abandonados para
-              encontrarem famílias amorosas e seguras. Conheça nossos moradores
-              disponíveis ou apoie nosso trabalho.
+              Resgatamos e cuidamos de gatinhos em situação de vulnerabilidade
+              para promover a adoção segura e responsável. Conheça nossos
+              moradores disponíveis ou apoie nosso trabalho.
             </p>
           </div>
 

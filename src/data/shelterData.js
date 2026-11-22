@@ -23,7 +23,7 @@ export const SHELTER_CONFIG = {
   
   export const NAV_LINKS = [
     { label: 'Início', href: '#inicio' },
-    { label: 'Quem Somos', href: '#quem-somos' },
+    { label: 'Nossa história', href: '#nossa-historia' },
     { label: 'Gatinhos para Adoção', href: '#adocao' },
     { label: 'Como Ajudar', href: '#ajudar' },
     { label: 'Adoção Responsável', href: '#processo' },

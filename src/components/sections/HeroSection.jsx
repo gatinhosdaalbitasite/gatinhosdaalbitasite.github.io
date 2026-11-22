@@ -1,6 +1,6 @@
-import { Heart, Cat, ShieldCheck } from 'lucide-react';
-import { SHELTER_CONFIG } from '../../data/shelterData';
-import CatPhoto from '../ui/CatPhoto';
+import { Heart, Cat, ShieldCheck } from "lucide-react";
+import { SHELTER_CONFIG } from "../../data/shelterData";
+import CatPhoto from "../ui/CatPhoto";
 
 export default function HeroSection() {
   return (
@@ -17,13 +17,14 @@ export default function HeroSection() {
 
           <div>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-albita-navy tracking-tight leading-tight">
-              Um novo começo cheio de ronrons no{' '}
+              Um novo começo cheio de ronrons no{" "}
               <span className="text-albita-coral">{SHELTER_CONFIG.name}</span>
             </h1>
 
             <p className="mt-2 text-base sm:text-lg text-albita-navy/75 leading-relaxed">
-              Resgatamos, tratamos e preparamos gatinhos abandonados para encontrarem famílias
-              amorosas e seguras. Conheça nossos moradores disponíveis ou apoie nosso trabalho.
+              Resgatamos, tratamos e preparamos gatinhos abandonados para
+              encontrarem famílias amorosas e seguras. Conheça nossos moradores
+              disponíveis ou apoie nosso trabalho.
             </p>
           </div>
 
@@ -33,7 +34,7 @@ export default function HeroSection() {
               className="inline-flex items-center gap-2 bg-albita-coral hover:opacity-90 text-albita-white px-6 py-3 rounded-xl font-semibold shadow-sm transition-opacity"
             >
               <Cat className="w-5 h-5" />
-              Conhecer os Gatinhos
+              Conhecer os gatinhos
             </a>
             <a
               href="#ajudar"
@@ -58,8 +59,12 @@ export default function HeroSection() {
               <ShieldCheck className="w-5 h-5 text-albita-blue" />
             </div>
             <div>
-              <p className="text-sm font-bold text-albita-navy">100% Adoção Responsável</p>
-              <p className="text-xs text-albita-navy/65">Apenas para lares seguros e telados</p>
+              <p className="text-sm font-bold text-albita-navy">
+                100% Adoção Responsável
+              </p>
+              <p className="text-xs text-albita-navy/65">
+                Apenas para lares seguros e telados
+              </p>
             </div>
           </div>
         </div>

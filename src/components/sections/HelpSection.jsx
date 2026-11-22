@@ -4,22 +4,19 @@ import {
   Check,
   Copy,
   Gift,
-  Home,
   ShoppingBag,
   HeartHandshake,
   ClipboardList,
-  Heart,
-  ChevronDown,
-  ChevronRight,
+  HandCoins,
 } from "lucide-react";
 import instagramIcon from "../../assets/icons/instagram.svg";
 import { SHELTER_CONFIG } from "../../data/shelterData";
 import SponsorshipModal from "../ui/SponsorshipModal";
 
 const APOIA_SE_STEPS = [
-  "Você faz o cadastro no site.",
-  "Escolhe quanto e como colaborar.",
-  "Como recompensa, ajuda os gatinhos a terem uma boa vida.",
+  "Você faz o cadastro no site",
+  "Escolhe quanto e como colaborar",
+  "Como recompensa, ajuda os gatinhos a terem uma boa vida",
 ];
 
 export default function HelpSection() {
@@ -51,7 +48,7 @@ export default function HelpSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-10">
           <h2 className="text-2xl sm:text-3xl font-bold text-albita-navy">
-            Como apoiar o {SHELTER_CONFIG.name}
+            Como apoiar a {SHELTER_CONFIG.name}
           </h2>
           <p className="text-albita-navy/75 mt-2">
             Somos uma associação sem fins lucrativos e mantemos todos os nossos
@@ -97,45 +94,30 @@ export default function HelpSection() {
                 {copiedPix ? (
                   <>
                     <Check className="w-4 h-4" />
-                    Chave Copiada!
+                    Chave copiada!
                   </>
                 ) : (
                   <>
                     <Copy className="w-4 h-4" />
-                    Copiar Chave Pix
+                    Copiar chave Pix
                   </>
                 )}
               </button>
             </div>
           </div>
 
-          <div className="bg-albita-white rounded-2xl p-6 border border-albita-ice shadow-sm space-y-5">
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-albita-ice text-albita-navy flex items-center justify-center shrink-0 mt-0.5">
-                <Gift className="w-5 h-5 text-albita-blue" />
+          <div className="bg-albita-white rounded-2xl p-6 sm:p-8 border border-albita-ice shadow-sm space-y-5">
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-albita-blush text-albita-coral flex items-center justify-center shrink-0">
+                <Gift className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-bold text-albita-navy text-sm">
-                  Doação de Suprimentos
-                </h4>
-                <p className="text-xs text-albita-navy/70 mt-1 leading-relaxed">
+                <h3 className="text-lg font-bold text-albita-navy">
+                  Doação de suprimentos
+                </h3>
+                <p className="text-sm text-albita-navy/70 mt-1 leading-relaxed">
                   Aceitamos ração seca ou úmida, areia higiênica, vermífugos e
                   caixas de transporte.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 pt-4 border-t border-albita-ice">
-              <div className="w-9 h-9 rounded-xl bg-albita-blush text-albita-coral flex items-center justify-center shrink-0 mt-0.5">
-                <Home className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-bold text-albita-navy text-sm">
-                  Lar Temporário
-                </h4>
-                <p className="text-xs text-albita-navy/70 mt-1 leading-relaxed">
-                  Acolha um gatinho recém-resgatado por algumas semanas até ele
-                  ser vacinado e adotado.
                 </p>
               </div>
             </div>
@@ -154,24 +136,20 @@ export default function HelpSection() {
 
         <div className="mt-6 bg-albita-white rounded-2xl p-6 sm:p-8 border border-albita-pink/60 shadow-sm">
           <div className="flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-albita-blush text-albita-coral flex items-center justify-center shrink-0">
-              <Heart className="w-5 h-5" />
+            <div className="w-11 h-11 rounded-xl bg-albita-ice text-albita-navy flex items-center justify-center shrink-0">
+              <HandCoins className="w-5 h-5 text-albita-blue" />
             </div>
             <div>
               <h3 className="text-lg font-bold text-albita-navy">Apoia.se</h3>
-              <p className="text-albita-navy mt-2 font-semibold">
-                Um pouquinho seu, muito para eles
-              </p>
-              <p className="text-sm text-albita-navy/70 mt-2 leading-relaxed">
+              <p className="text-sm text-albita-navy/70 mt-1 leading-relaxed">
                 Contribua mensalmente e ajude a transformar pequenas vidas.
               </p>
             </div>
           </div>
-
           <ol className="mt-6 flex flex-col md:flex-row md:items-stretch gap-3">
             {APOIA_SE_STEPS.map((step, index) => (
-              <li key={step} className="flex flex-col md:flex-row md:items-center gap-3 md:flex-1">
-                <div className="flex-1 h-full rounded-xl bg-albita-ice/50 border border-albita-ice p-4">
+              <li key={step} className="md:flex-1">
+                <div className="h-full rounded-xl bg-albita-ice/50 border border-albita-ice p-4">
                   <span className="w-7 h-7 rounded-full bg-albita-coral text-albita-white text-sm font-bold flex items-center justify-center">
                     {index + 1}
                   </span>
@@ -179,12 +157,6 @@ export default function HelpSection() {
                     {step}
                   </p>
                 </div>
-                {index < APOIA_SE_STEPS.length - 1 && (
-                  <span className="flex items-center justify-center text-albita-coral shrink-0" aria-hidden="true">
-                    <ChevronDown className="w-5 h-5 md:hidden" />
-                    <ChevronRight className="w-5 h-5 hidden md:block" />
-                  </span>
-                )}
               </li>
             ))}
           </ol>

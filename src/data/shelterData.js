@@ -131,15 +131,20 @@ export const SHELTER_CONFIG = {
     },
     {
       step: 2,
-      title: 'Segurança do lar',
+      title: 'Visita ao abrigo',
       description:
-        'Para apartamentos ou casas com acesso à rua, pedimos telas de proteção instaladas nas janelas e sacadas.',
+        'Agendamos uma visita para você conhecer o gatinho de seu interesse e ter a oportunidade de encontrar um novo companheiro.',
     },
     {
       step: 3,
-      title: 'Entrega e acompanhamento',
+      title: 'Segurança do espaço',
       description:
-        'Assinamos o termo de adoção responsável e acompanhamos os primeiros dias de adaptação do gatinho.',
+        'Pedimos fotos e/ou vídeos do espaço devidamente telado para avaliação. Basculantes, varandas, áreas privativas e coberturas também precisam de proteção.',
+    },
+    {
+      step: 4,
+      title: 'Entrega e assinatura do termo',
+      description:
+        'Levamos o gatinho até você, verificamos as telas e, se necessário, orientamos sobre ajustes. A assinatura do termo de responsabilidade também é feita nesse momento.',
     },
   ];
-  

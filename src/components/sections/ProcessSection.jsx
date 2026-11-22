@@ -13,12 +13,12 @@ export default function ProcessSection() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {ADOPTION_STEPS.map((item, index) => (
           <div
             key={item.step}
             className={`p-6 rounded-2xl border border-albita-butter ${
-              index === 1 ? 'bg-albita-butter/80' : 'bg-albita-cream'
+              index % 2 === 1 ? 'bg-albita-butter/80' : 'bg-albita-cream'
             }`}
           >
             <span className="w-8 h-8 rounded-full bg-albita-coral text-albita-white font-bold text-sm flex items-center justify-center mb-4">

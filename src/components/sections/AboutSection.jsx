@@ -1,5 +1,3 @@
-import { MapPin } from "lucide-react";
-
 export default function AboutSection() {
   return (
     <section id="quem-somos" className="py-16 bg-albita-white">
@@ -14,9 +12,6 @@ export default function AboutSection() {
               para promover a adoção segura e responsável. Conheça nossos
               moradores disponíveis ou apoie nosso trabalho.
             </p>
-            <div className="flex gap-2">
-              <MapPin /> Belo Horizonte - MG
-            </div>
           </div>
         </div>
       </div>

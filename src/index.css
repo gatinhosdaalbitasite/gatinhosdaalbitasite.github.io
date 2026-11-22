@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-albita-sky: #88ddfb;
+  --color-albita-blue: #4bcdfb;
+  --color-albita-ice: #def3fb;
+  --color-albita-navy: #221c46;
+  --color-albita-black: #000000;
+  --color-albita-coral: #f67273;
+  --color-albita-blush: #f8ddda;
+  --color-albita-pink: #f7c1bd;
+  --color-albita-butter: #fbeebf;
+  --color-albita-cream: #fcf3d5;
+  --color-albita-aqua: #77d1dd;
+  --color-albita-rose: #ffc8c8;
+  --color-albita-white: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Matches the sticky navbar (h-16 / lg:h-20) so section titles stay visible. */
+  scroll-padding-top: 4rem;
+}
+
+@media (width >= 64rem) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}

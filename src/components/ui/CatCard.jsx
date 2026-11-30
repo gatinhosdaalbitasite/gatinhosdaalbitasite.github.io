@@ -15,6 +15,20 @@ export default function CatCard({ cat, onSelect }) {
         <span className="absolute top-3 left-3 bg-albita-white/95 backdrop-blur-sm text-albita-navy text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
           {cat.gender} • {cat.age}
         </span>
+        {(cat.fiv || cat.felv) && (
+          <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5">
+            {cat.fiv && (
+              <span className="bg-albita-navy text-albita-white text-[11px] font-bold tracking-wide px-2.5 py-1 rounded-md shadow-sm">
+                FIV+
+              </span>
+            )}
+            {cat.felv && (
+              <span className="bg-albita-coral text-albita-white text-[11px] font-bold tracking-wide px-2.5 py-1 rounded-md shadow-sm">
+                FeLV+
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="p-5 flex-1 flex flex-col">
@@ -29,6 +43,16 @@ export default function CatCard({ cat, onSelect }) {
         <p className="text-sm text-albita-navy/75 line-clamp-2 mb-4 flex-1">{cat.description}</p>
 
         <div className="flex flex-wrap gap-1.5 mb-5">
+          {cat.fiv && (
+            <span className="text-[11px] font-bold tracking-wide bg-albita-navy text-albita-white px-2.5 py-0.5 rounded-md">
+              FIV+
+            </span>
+          )}
+          {cat.felv && (
+            <span className="text-[11px] font-bold tracking-wide bg-albita-coral text-albita-white px-2.5 py-0.5 rounded-md">
+              FeLV+
+            </span>
+          )}
           {cat.neutered && (
             <span className="text-[11px] font-semibold bg-albita-ice text-albita-navy px-2.5 py-0.5 rounded-md">
               Castrado(a)

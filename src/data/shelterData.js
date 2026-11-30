@@ -10,8 +10,8 @@ export const SHELTER_CONFIG = {
     pixHolder: 'Abrigo Gatinhos da Albita',
     instagram: '@gatinhosdaalbita',
     instagramUrl: 'https://www.instagram.com/gatinhosdaalbita/',
-    instagramDmUrl: 'https://ig.me/m/gatinhosdaalbita',
-    shopUrl: 'https://www.instagram.com/lojagatinhosdaalbita/',
+    instagramDmUrl: 'https://www.instagram.com/gatinhosdaalbita/',
+    shopUrl: 'https://www.instagram.com/gatinhosdaalbita/',
     sponsorshipFormUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLSdutbZvVbLcZcZIAlqcuaNDkme2BaELfW1qKCUWjPNJ50Uanw/viewform?usp=send_form',
     adoptionTermUrl:
@@ -42,6 +42,8 @@ export const SHELTER_CONFIG = {
       vaccinated: true,
       neutered: false,
       dewormed: true,
+      fiv: false,
+      felv: false,
       description:
         'Resgatado ainda bem pequeno, o Mingau adora bolinhas de papel, ronrona assim que ganha colo e se dá muito bem com outros gatos.',
     },
@@ -57,6 +59,8 @@ export const SHELTER_CONFIG = {
       vaccinated: true,
       neutered: true,
       dewormed: true,
+      fiv: true,
+      felv: false,
       description:
         'Luna é extremamente dócil e tranquila. Gosta de tirar cochilos perto da janela e fazer companhia silenciosa durante o dia.',
     },
@@ -72,6 +76,8 @@ export const SHELTER_CONFIG = {
       vaccinated: true,
       neutered: true,
       dewormed: true,
+      fiv: false,
+      felv: false,
       description:
         'Muito inteligente e expressivo, recebe visitas na porta e adora petiscos. Já está castrado, vacinado e pronto para um lar telado.',
     },
@@ -87,6 +93,8 @@ export const SHELTER_CONFIG = {
       vaccinated: true,
       neutered: false,
       dewormed: true,
+      fiv: false,
+      felv: false,
       description:
         'Pequena e muito apegada às pessoas. No começo observa tudo com atenção, mas em poucos minutos já está pedindo carinho na barriga.',
     },
@@ -102,6 +110,8 @@ export const SHELTER_CONFIG = {
       vaccinated: true,
       neutered: true,
       dewormed: true,
+      fiv: false,
+      felv: true,
       description:
         'O veterano mais tranquilo do abrigo. Ideal para apartamento ou para quem busca um companheiro calmo e afetuoso.',
     },
@@ -117,6 +127,8 @@ export const SHELTER_CONFIG = {
       vaccinated: true,
       neutered: true,
       dewormed: true,
+      fiv: false,
+      felv: false,
       description:
         'Faz jus ao nome: pula, corre atrás de varinhas e transforma qualquer caixa de papelão em brinquedo. Castrada e vacinada.',
     },

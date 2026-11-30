@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { X, CheckCircle2, FileText } from 'lucide-react';
+import { X, CheckCircle2, FileText, AlertCircle } from 'lucide-react';
 import CatPhoto from './CatPhoto';
 import instagramIcon from '../../assets/icons/instagram.svg';
 import { SHELTER_CONFIG } from '../../data/shelterData';
@@ -27,6 +27,20 @@ export default function CatModal({ cat, onClose }) {
       >
         <div className="relative aspect-[16/10] bg-albita-cream">
           <CatPhoto src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
+          {(cat.fiv || cat.felv) && (
+            <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+              {cat.fiv && (
+                <span className="bg-albita-navy text-albita-white text-[11px] font-bold tracking-wide px-2.5 py-1 rounded-md shadow-sm">
+                  FIV+
+                </span>
+              )}
+              {cat.felv && (
+                <span className="bg-albita-coral text-albita-white text-[11px] font-bold tracking-wide px-2.5 py-1 rounded-md shadow-sm">
+                  FeLV+
+                </span>
+              )}
+            </div>
+          )}
           <button
             type="button"
             onClick={onClose}
@@ -51,6 +65,23 @@ export default function CatModal({ cat, onClose }) {
           </div>
 
           <p className="text-sm text-albita-navy/80 leading-relaxed">{cat.description}</p>
+
+          {(cat.fiv || cat.felv) && (
+            <div className="flex flex-wrap gap-2">
+              {cat.fiv && (
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide bg-albita-navy text-albita-white px-3 py-2 rounded-xl shadow-sm">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  FIV+
+                </div>
+              )}
+              {cat.felv && (
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide bg-albita-coral text-albita-white px-3 py-2 rounded-xl shadow-sm">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  FeLV+
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="grid grid-cols-3 gap-2 pt-2">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-albita-navy bg-albita-ice/60 p-2.5 rounded-xl">

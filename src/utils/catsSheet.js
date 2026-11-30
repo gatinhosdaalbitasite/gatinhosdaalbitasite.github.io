@@ -15,6 +15,13 @@ const HEADER_MAP = {
   vacinado: 'vaccinated',
   castrado: 'neutered',
   vermifugado: 'dewormed',
+  fiv: 'fiv',
+  'fiv+': 'fiv',
+  'fiv +': 'fiv',
+  felv: 'felv',
+  'felv+': 'felv',
+  'felv +': 'felv',
+  leucemia: 'felv',
   foto: 'image',
   imagem: 'image',
   'no site': 'visible',
@@ -53,6 +60,42 @@ export function driveImageUrl(url) {
 function parseYes(value) {
   if (value === true) return true;
   return YES.has(fold(value));
+}
+
+function parsePositive(value) {
+  if (parseYes(value)) return true;
+  const folded = fold(value).replace(/\s+/g, '');
+  if (!folded) return false;
+  if (folded.includes('negativ') || folded.endsWith('-')) return false;
+  return (
+    folded === '+' ||
+    folded === 'positivo' ||
+    folded === 'pos' ||
+    folded === 'reagente' ||
+    folded.endsWith('+') ||
+    folded.includes('positivo')
+  );
+}
+
+function detectVirus(text) {
+  const folded = fold(text);
+  if (!folded || folded.includes('negativ')) return { fiv: false, felv: false };
+  const compact = folded.replace(/\s+/g, '');
+  return {
+    fiv: compact.includes('fiv+') || (compact.includes('fiv') && compact.includes('positiv')),
+    felv:
+      compact.includes('felv+') ||
+      (compact.includes('felv') && compact.includes('positiv')),
+  };
+}
+
+function isVirusOnlyDescription(text) {
+  const compact = fold(text).replace(/\s+/g, '');
+  return /^(fiv|felv|fiv\/felv|felv\/fiv)\+$/.test(compact);
+}
+
+function hasValue(value) {
+  return String(value ?? '').trim() !== '';
 }
 
 function isListed(value) {
@@ -120,6 +163,8 @@ function rowToCat(headers, row, index) {
   if (!name || !isListed(fields.visible)) return null;
 
   const slug = fold(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const description = String(fields.description ?? '').trim();
+  const inferred = detectVirus(description);
 
   return {
     id: `${slug || 'gato'}-${index + 2}`,
@@ -128,11 +173,13 @@ function rowToCat(headers, row, index) {
     category: normalizeCategory(fields.category),
     gender: formatGender(fields.gender),
     temperament: String(fields.temperament ?? '').trim(),
-    description: String(fields.description ?? '').trim(),
+    description: isVirusOnlyDescription(description) ? '' : description,
     image: driveImageUrl(fields.image),
     vaccinated: parseYes(fields.vaccinated),
     neutered: parseYes(fields.neutered),
     dewormed: parseYes(fields.dewormed),
+    fiv: hasValue(fields.fiv) ? parsePositive(fields.fiv) : inferred.fiv,
+    felv: hasValue(fields.felv) ? parsePositive(fields.felv) : inferred.felv,
   };
 }
 
